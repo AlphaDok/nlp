@@ -1,0 +1,72 @@
+def readData():
+    data = ['This is a dog', 'This is a cat', 'I love my cat', 'This is my name']
+    dat = []
+    for sentence in data:
+        for word in sentence.split():
+            dat.append(word)
+    print("Tokenized Corpus:", dat)
+    return dat
+
+
+def createBigram(data):
+    listOfBigrams = []
+    bigramCounts = {}
+    unigramCounts = {}
+
+    for i in range(len(data) - 1):
+        bigram = (data[i], data[i + 1])
+        listOfBigrams.append(bigram)
+
+        bigramCounts[bigram] = bigramCounts.get(bigram, 0) + 1
+        unigramCounts[data[i]] = unigramCounts.get(data[i], 0) + 1
+
+
+    unigramCounts[data[-1]] = unigramCounts.get(data[-1], 0) + 1
+
+    return listOfBigrams, unigramCounts, bigramCounts
+
+
+def calcBigramProb(listOfBigrams, unigramCounts, bigramCounts):
+    listOfProb = {}
+    for bigram in listOfBigrams:
+        word1 = bigram[0]
+        prob = bigramCounts[bigram] / unigramCounts[word1]
+        listOfProb[bigram] = prob
+    return listOfProb
+
+
+def sentenceProbability(sentence, bigramProb):
+    words = sentence.split()
+    prob = 1.0
+    bigrams = [(words[i], words[i + 1]) for i in range(len(words) - 1)]
+    print("\nBigrams in sentence:", bigrams)
+
+    for bigram in bigrams:
+        if bigram in bigramProb:
+            prob *= bigramProb[bigram]
+        else:
+            prob *= 0  
+    return prob
+
+
+if __name__ == "__main__":
+    data = readData()
+    listOfBigrams, unigramCounts, bigramCounts = createBigram(data)
+
+    print("\nAll possible bigrams:")
+    print(listOfBigrams)
+
+    print("\nBigram frequencies:")
+    print(bigramCounts)
+
+    print("\nUnigram frequencies:")
+    print(unigramCounts)
+
+    bigramProb = calcBigramProb(listOfBigrams, unigramCounts, bigramCounts)
+
+    print("\nBigram probabilities:")
+    print(bigramProb)
+
+    inputSentence = "This is my cat"
+    prob = sentenceProbability(inputSentence, bigramProb)
+    print(f"\nProbability of sentence \"{inputSentence}\" = {prob}")

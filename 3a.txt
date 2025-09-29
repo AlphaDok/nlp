@@ -1,0 +1,17 @@
+import nltk 
+from nltk.tokenize import word_tokenize
+from nltk import pos_tag,RegexpParser 
+def chunk_sentence(sentence):
+    words = word_tokenize(sentence)
+    tagged_words = pos_tag(words)
+    grammer = r"""
+    NP:{<DT|JJ|NN.*>+}
+    PP:{<IN><NP>}
+    VP:{<VB.*><NP|PP|CLAUSE>+$}
+    CLAUSE:{<NP>,<VP>}"""
+    parser = RegexpParser(grammer)
+    chunked_sentence = parser.parse(tagged_words)
+    return chunked_sentence
+sentence = "the quick brown fox jumps over the lazy dog"
+chunked_sentence = chunk_sentence(sentence)
+print(chunked_sentence)

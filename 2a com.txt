@@ -1,0 +1,22 @@
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.stem import WordNetLemmatizer
+from nltk import pos_tag
+nltk.download('punkt')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger_eng')
+def lemmatize_text(text):
+    lemmatizer = WordNetLemmatizer()
+    tokens = word_tokenize(text)
+    lemmatized_text = [lemmatizer.lemmatize(word) for word in tokens]
+    return lemmatized_text
+def pos_tagging(tokens):
+    tagged_words = pos_tag(tokens)
+    return tagged_words
+text = "The cats are chasing mice and playing in the garden"
+lemmatized_tokens = lemmatize_text(text)
+print("Original Text:", text)
+print("Lemmatized Tokens:", lemmatized_tokens)
+tagged_text = pos_tagging(lemmatized_tokens)
+print("\nPOS Tagged Text:")
+print(tagged_text)

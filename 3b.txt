@@ -1,0 +1,14 @@
+import nltk
+import string
+from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import TfidfVectorizer
+documents = [
+    "This is the first document.",
+    "This document is the second document.",
+    "And this is the third one.",
+    "Is this the first document?",
+]
+def preprocess_text(doc):
+    tokens = nltk.word_tokenize(doc)
+    tokens = [word for word in tokens if word not in string.punctuation]
+    tokens = [word.lower
